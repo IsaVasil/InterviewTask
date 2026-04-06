@@ -1,0 +1,32 @@
+<main class="app-shell">
+  <header class="app-header">
+    <div class="container py-4">
+      <div class="shell-bar">
+        <div>
+          <p class="eyebrow mb-2">Codix</p>
+          <h1 class="shell-title mb-0">Client dashboard</h1>
+        </div>
+
+        <nav class="nav-pills-shell" aria-label="Primary">
+          <a
+            routerLink="/client"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link-pill"
+          >
+            Client
+          </a>
+          <a
+            routerLink="/transactions"
+            routerLinkActive="is-active"
+            class="nav-link-pill"
+          >
+            Transactions
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <router-outlet />
+</main>

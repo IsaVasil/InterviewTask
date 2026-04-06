@@ -1,0 +1,216 @@
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10 col-xl-9">
+      <div class="glass-card card border-0 shadow-lg rounded-5">
+        <div class="card-body p-4 p-md-5">
+          @if (errorMessage()) {
+            <div class="alert alert-danger d-flex justify-content-between align-items-center gap-3" role="alert">
+              <span>{{ errorMessage() }}</span>
+              <button type="button" class="btn btn-sm btn-outline-danger" (click)="reload()">Retry</button>
+            </div>
+          } @else if (!Ready()) {
+            <div class="loading-state">{{ loadering_Service.message() }}</div>
+          } @else {
+            <div class="mb-4">
+              <p class="eyebrow mb-2">Client profile</p>
+              <h1 class="page-title mb-2">Client details</h1>
+            </div>
+
+            @if (submiting_Success()) {
+              <div class="alert alert-success" role="status">{{ submiting_Success() }}</div>
+            }
+
+            @if (submiting_Error()) {
+              <div class="alert alert-danger" role="alert">{{ submiting_Error() }}</div>
+            }
+
+            <form #clientForm="ngForm" class="row g-4" novalidate (ngSubmit)="submitClientDetails(clientForm)">
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small fw-bold text-secondary" for="name">
+                  {{ fields.name.label }} @if (fields.name.required) { <span class="required-mark">*</span> }
+                </label>
+                <input
+                  id="name"
+                  [type]="fields.name.type"
+                  class="form-control form-control-lg rounded-4 px-3 py-2"
+                  [(ngModel)]="client.name"
+                  #nameModel="ngModel"
+                  name="name"
+                  [readOnly]="fields.name.readonly"
+                  [required]="fields.name.required ?? false"
+                />
+                @if (nameModel.invalid && (nameModel.touched || clientForm.submitted)) {
+                  <p class="text-danger small fw-semibold mt-2 mb-0">First name is required.</p>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small fw-bold text-secondary" for="secondName">
+                  {{ fields.secondName.label }} @if (fields.secondName.required) { <span class="required-mark">*</span> }
+                </label>
+                <input
+                  id="secondName"
+                  [type]="fields.secondName.type"
+                  class="form-control form-control-lg rounded-4 px-3 py-2"
+                  [(ngModel)]="client.secondName"
+                  #secondNameModel="ngModel"
+                  name="secondName"
+                  [readOnly]="fields.secondName.readonly"
+                  [required]="fields.secondName.required ?? false"
+                />
+                @if (secondNameModel.invalid && (secondNameModel.touched || clientForm.submitted)) {
+                  <p class="text-danger small fw-semibold mt-2 mb-0">Last name is required.</p>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small fw-bold text-secondary" for="email">
+                  {{ fields.email.label }} @if (fields.email.required) { <span class="required-mark">*</span> }
+                </label>
+                <input
+                  id="email"
+                  [type]="fields.email.type"
+                  class="form-control form-control-lg rounded-4 px-3 py-2"
+                  [(ngModel)]="client.email"
+                  #emailModel="ngModel"
+                  name="email"
+                  [readOnly]="fields.email.readonly"
+                  [required]="fields.email.required ?? false"
+                  email
+                />
+                @if (emailModel.invalid && (emailModel.touched || clientForm.submitted)) {
+                  @if (emailModel.errors?.['required']) {
+                    <p class="text-danger small fw-semibold mt-2 mb-0">Email is required.</p>
+                  }
+                  @if (emailModel.errors?.['email']) {
+                    <p class="text-danger small fw-semibold mt-2 mb-0">Enter a valid email address.</p>
+                  }
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small fw-bold text-secondary" for="phone">
+                  {{ fields.phone.label }} @if (fields.phone.required) { <span class="required-mark">*</span> }
+                </label>
+                <input
+                  id="phone"
+                  [type]="fields.phone.type"
+                  class="form-control form-control-lg rounded-4 px-3 py-2"
+                  [(ngModel)]="client.phone"
+                  #phoneModel="ngModel"
+                  name="phone"
+                  [readOnly]="fields.phone.readonly"
+                  [required]="fields.phone.required ?? false"
+                  [minlength]="fields.phone.minLength ?? null"
+                />
+                @if (phoneModel.invalid && (phoneModel.touched || clientForm.submitted)) {
+                  @if (phoneModel.errors?.['required']) {
+                    <p class="text-danger small fw-semibold mt-2 mb-0">Phone number is required.</p>
+                  }
+                  @if (phoneModel.errors?.['minlength']) {
+                    <p class="text-danger small fw-semibold mt-2 mb-0">Phone number must be at least {{ fields.phone.minLength }} characters.</p>
+                  }
+                }
+              </div>
+
+              <div class="col-12">
+                <label class="form-label text-uppercase small fw-bold text-secondary" for="address">
+                  {{ fields.address.label }} @if (fields.address.required) { <span class="required-mark">*</span> }
+                </label>
+                <input
+                  id="address"
+                  [type]="fields.address.type"
+                  class="form-control form-control-lg rounded-4 px-3 py-2"
+                  [(ngModel)]="client.address"
+                  #addressModel="ngModel"
+                  name="address"
+                  [readOnly]="fields.address.readonly"
+                  [required]="fields.address.required ?? false"
+                />
+                @if (addressModel.invalid && (addressModel.touched || clientForm.submitted)) {
+                  <p class="text-danger small fw-semibold mt-2 mb-0">Address is required.</p>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small fw-bold text-secondary" for="city">
+                  {{ fields.city.label }} @if (fields.city.required) { <span class="required-mark">*</span> }
+                </label>
+                <input
+                  id="city"
+                  [type]="fields.city.type"
+                  class="form-control form-control-lg rounded-4 px-3 py-2"
+                  [(ngModel)]="client.city"
+                  #cityModel="ngModel"
+                  name="city"
+                  [readOnly]="fields.city.readonly"
+                  [required]="fields.city.required ?? false"
+                />
+                @if (cityModel.invalid && (cityModel.touched || clientForm.submitted)) {
+                  <p class="text-danger small fw-semibold mt-2 mb-0">City is required.</p>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small fw-bold text-secondary" for="country">
+                  {{ fields.country.label }} @if (fields.country.required) { <span class="required-mark">*</span> }
+                </label>
+                <input
+                  id="country"
+                  [type]="fields.country.type"
+                  class="form-control form-control-lg rounded-4 px-3 py-2"
+                  [(ngModel)]="client.country"
+                  #countryModel="ngModel"
+                  name="country"
+                  [readOnly]="fields.country.readonly"
+                  [required]="fields.country.required ?? false"
+                />
+                @if (countryModel.invalid && (countryModel.touched || clientForm.submitted)) {
+                  <p class="text-danger small fw-semibold mt-2 mb-0">Country is required.</p>
+                }
+              </div>
+
+              <div class="col-12">
+                <div class="glass-subpanel rounded-5 p-4 border">
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <label class="form-label text-uppercase small fw-bold text-secondary" for="accountNumber">
+                        {{ fields.accountNumber.label }}
+                      </label>
+                      <input
+                        id="accountNumber"
+                        [type]="fields.accountNumber.type"
+                        class="form-control form-control-lg rounded-4 px-3 py-2 bg-light-subtle text-secondary"
+                        [(ngModel)]="client.accountNumber"
+                        name="accountNumber"
+                        [readOnly]="fields.accountNumber.readonly"
+                      />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label text-uppercase small fw-bold text-secondary" for="bankCard">{{ fields.bankCard.label }}</label>
+                      <input
+                        id="bankCard"
+                        [type]="fields.bankCard.type"
+                        class="form-control form-control-lg rounded-4 px-3 py-2 bg-light-subtle text-secondary"
+                        [(ngModel)]="client.bankCard"
+                        name="bankCard"
+                        [readOnly]="fields.bankCard.readonly"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 d-flex justify-content-end">
+                <button type="submit" class="btn btn-dark rounded-pill px-4 py-3 fw-semibold submit-button" [disabled]="isSubmitting()">
+                  {{ isSubmitting() ? 'Adding mock transaction...' : 'Submit client details' }}
+                </button>
+              </div>
+            </form>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

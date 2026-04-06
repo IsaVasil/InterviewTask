@@ -1,0 +1,71 @@
+.app-shell {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(208, 230, 255, 0.95), transparent 32%),
+    linear-gradient(135deg, #f5f1e8 0%, #e8edf5 52%, #dfe8dc 100%);
+}
+
+.app-header {
+  padding-top: 24px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #4f6b5b;
+}
+
+.shell-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border: 1px solid rgba(31, 42, 55, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(10px);
+}
+
+.shell-title {
+  font-size: clamp(29px, 3vw, 42px);
+  font-weight: 700;
+  color: #1f2a37;
+}
+
+.nav-pills-shell {
+  display: inline-flex;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(31, 42, 55, 0.06);
+}
+
+.nav-link-pill {
+  padding: 11px 18px;
+  border-radius: 999px;
+  color: #52606d;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.nav-link-pill:hover {
+  color: #1f2a37;
+  transform: translateY(-1px);
+}
+
+.nav-link-pill.is-active {
+  background: #1f2a37;
+  color: #f8fafc;
+}
+
+@media (max-width: 767.98px) {
+  .shell-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

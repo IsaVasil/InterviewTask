@@ -1,0 +1,50 @@
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #4f6b5b;
+}
+
+.page-title {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: #1f2a37;
+}
+
+.loading-state {
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(109, 139, 116, 0.12);
+  color: #2d4a35;
+  font-weight: 600;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.glass-subpanel {
+  background: linear-gradient(135deg, rgba(244, 248, 243, 0.95), rgba(232, 239, 248, 0.95));
+  border-color: rgba(31, 42, 55, 0.08) !important;
+}
+
+.form-control:focus {
+  border-color: #6d8b74;
+  box-shadow: 0 0 0 4px rgba(109, 139, 116, 0.15);
+}
+
+.form-control.ng-invalid.ng-touched {
+  border-color: #c94b54;
+}
+
+.required-mark {
+  color: #b93843;
+}
+
+.submit-button {
+  min-width: 220px;
+}
